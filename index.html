@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Date & Time</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .clock {
+            background: white;
+            padding: 20px 30px;
+            font-size: 22px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+<div class="clock" id="dateTime"></div>
+
+<script>
+    function updateDateTime() {
+        let now = new Date();
+
+        let date = now.toLocaleDateString();
+        let time = now.toLocaleTimeString();
+
+        document.getElementById("dateTime").innerText =
+            "Date: " + date + " | Time: " + time;
+    }
+
+    updateDateTime(); // show immediately
+    setInterval(updateDateTime, 1000); // update every second
+</script>
+
+</body>
+</html>
